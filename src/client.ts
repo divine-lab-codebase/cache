@@ -1,4 +1,3 @@
-console.log("Initializing Redis clients...");
 import logger from "@divine-lab/logger";
 import { colorize } from "@divine-lab/logger/colors";
 import { createClient, RedisClientType } from "redis";
