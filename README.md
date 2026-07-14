@@ -1,6 +1,6 @@
 # @divine-lab/cache
 
-`readme version: 0.1.0`
+`readme version: 0.1.2`
 
 Simple and opinionated caching utility.
 
