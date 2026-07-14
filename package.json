@@ -32,7 +32,6 @@
     },
     "dependencies": {
         "@divine-lab/logger": "^2.0.0",
-        "@divine-lab/request": "^1.3.0",
         "redis": "^5.11.0"
     },
     "devDependencies": {
