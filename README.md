@@ -12,10 +12,9 @@ This package aims to make using redis cache **easy** and **simple** for small sc
 
 This library depends on 2 environment variables for configuration:
 
-|     |     |
-| --- | --- |
-| Env Variables | Description |
-| DIVINE_LAB_CACHE_REDIS_URL | (Required) This environment variable set’s the url of the redis instance which will be used as a cache. |
+| Env Variables                   | Description                                                                                               |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| DIVINE_LAB_CACHE_REDIS_URL      | (Required) This environment variable set’s the url of the redis instance which will be used as a cache.   |
 | DIVINE_LAB_CACHE_REDIS_PASSWORD | (optional) This environment variable set’s the password to be used when connecting to the redis instance. |
 
 ---
@@ -37,7 +36,7 @@ Arguments (in order):
 ```typescript
 import cache from "@divine-lab/cache";
 
-await cache.set("user:1", { id: 1, name: "user 1"}, 100);
+await cache.set("user:1", { id: 1, name: "user 1" }, 100);
 ```
 
 ### **get**
