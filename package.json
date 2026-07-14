@@ -1,6 +1,6 @@
 {
     "name": "@divine-lab/cache",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "description": "A simple utility library for easy interactions with redis as a cache.",
     "type": "module",
     "author": {
