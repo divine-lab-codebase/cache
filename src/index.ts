@@ -64,7 +64,7 @@ const cache = {
      * @param prefixes An array of key prefixes to invalidate.
      * @throws {CacheError} If there is an error invalidating the cache entries.
      */
-    invalidatePrefixs: async (prefixes: string[]): Promise<void> => {
+    invalidatePrefixes: async (prefixes: string[]): Promise<void> => {
         try {
             const client = CacheClient.getWriter();
             const keys: string[] = [];
