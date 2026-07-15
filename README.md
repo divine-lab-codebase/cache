@@ -91,6 +91,12 @@ await cache.invalidatePrefixes(["user"]);
 
 ---
 
+## Updates
+
+- 1.0.0: updated dependency version @divine-lab/logger to v2.0.1
+
+---
+
 ## Contact
 
 [ishpreet@appshala.com](mailto:ishpreet@appshala.com)
