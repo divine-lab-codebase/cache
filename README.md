@@ -74,7 +74,7 @@ const keys = ["user:1", "users"];
 await cache.invalidate(keys);
 ```
 
-### invalidatePrefixs
+### invalidatePrefixes
 
 An advanced version of the invalidate function, It invalidates any keys with the provided prefixes.
 
@@ -94,6 +94,8 @@ await cache.invalidatePrefixes(["user"]);
 ## Updates
 
 - 1.0.0: updated dependency version @divine-lab/logger to v2.0.1
+- 1.0.1: Fixed function name for invalidatePrefixes
+- 1.0.2: Moved Cache URL and password initialization code into index.ts and now uses Symbol for cross dependency consistency.
 
 ---
 

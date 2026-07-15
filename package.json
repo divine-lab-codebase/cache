@@ -15,15 +15,19 @@
         "cache",
         "utility"
     ],
-    "main": "dist/index.js",
-    "types": "dist/index.d.ts",
+    "main": "dist/cache.js",
+    "types": "dist/cache.d.ts",
     "files": [
         "dist"
     ],
     "exports": {
         ".": {
-            "default": "./dist/index.js",
-            "types": "./dist/index.d.ts"
+            "default": "./dist/cache.js",
+            "types": "./dist/cache.d.ts"
+        },
+        "./errors": {
+            "default": "./dist/errors.js",
+            "types": "./dist/errors.d.ts"
         }
     },
     "scripts": {
