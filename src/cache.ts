@@ -3,6 +3,8 @@ import logger from "@divine-lab/logger";
 import { colorize } from "@divine-lab/logger/colors";
 import CacheError from "./errors.js";
 
+type CacheValue = string | number | boolean | Record<string, unknown> | Array<unknown>;
+
 /**
  * Cache utility functions for interacting with Redis cache.
  * Provides methods to set, get, and invalidate cache entries.
@@ -14,7 +16,7 @@ const cache = {
      * @returns The cached value, or null if not found.
      * @throws {CacheError} If there is an error retrieving the value from the cache.
      */
-    set: async <T>(key: string, value: T, expireInSecs: number): Promise<void> => {
+    set: async (key: string, value: CacheValue, expireInSecs: number): Promise<void> => {
         try {
             const client = CacheClient.getWriter();
             if (expireInSecs > 0) await client.set(key, JSON.stringify(value), { EX: expireInSecs });
@@ -40,6 +42,27 @@ const cache = {
         } catch (error) {
             logger.error(`${colorize("red", "[@divine-lab/cache]")} - [CACHE] - Failed to get cache for key "${key}": ${error instanceof Error ? error.message : String(error)}`);
             throw new CacheError("Failed to get cache value.");
+        }
+    },
+
+    /**
+     * Set a value in the cache only if the key does not already exist. Returns true if the value was set, false if the key already exists.
+     * @param key The cache key to set.
+     * @param value The value to set in the cache.
+     * @param expireInSecs The expiration time in seconds. If 0 or less, the key will not expire.
+     * @returns True if the value was set, false if the key already exists.
+     * @throws {CacheError} If there is an error setting the value in the cache.
+     */
+    setNx: async (key: string, value: CacheValue, expireInSecs: number): Promise<boolean> => {
+        try {
+            const client = CacheClient.getWriter();
+            let result;
+            if (expireInSecs > 0) result = await client.set(key, JSON.stringify(value), { NX: true, EX: expireInSecs });
+            else result = await client.set(key, JSON.stringify(value), { NX: true });
+            return result === "OK";
+        } catch (error) {
+            logger.error(`${colorize("red", "[@divine-lab/cache]")} - [CACHE] - Failed to set cache for key "${key}": ${error instanceof Error ? error.message : String(error)}`);
+            throw new CacheError("Failed to set cache value.");
         }
     },
 
