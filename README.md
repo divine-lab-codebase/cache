@@ -96,6 +96,8 @@ await cache.invalidatePrefixes(["user"]);
 - 1.0.0: updated dependency version @divine-lab/logger to v2.0.1
 - 1.0.1: Fixed function name for invalidatePrefixes
 - 1.0.2: Moved Cache URL and password initialization code into index.ts and now uses Symbol for cross dependency consistency.
+- 1.1.0: Added new method setNx for atomic set operation.
+- 1.1.1: Added ENV variable to disable initialization logs, updated dependency version of @divine-lab/logger to 3.0.3
 
 ---
 
